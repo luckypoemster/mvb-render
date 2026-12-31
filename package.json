@@ -26,7 +26,6 @@
     "sync-aliyun": "bash scripts/sync-aliyuncs.sh",
     "webhook": "node scripts/webhook.js"
   },
-  "packageManager": "pnpm@12.7.0",
   "pnpm": {
     "overrides": {
       "cytoscape": "3.27.0"
