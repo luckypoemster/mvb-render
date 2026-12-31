@@ -1,24 +1,5 @@
 # 具体每个服务的去看 packages 里面的 Dockerfile
 # 这个是 all in one 的。
-FROM  node:18-alpine as ADMIN_BUILDER
-ENV NODE_OPTIONS='--max_old_space_size=4096 --openssl-legacy-provider'
-ENV EEE=production
-WORKDIR /app
-USER root
-RUN apk add --update python3 make g++ && rm -rf /var/cache/apk/*
-COPY ./packages/admin/ ./
-RUN corepack enable
-RUN corepack prepare pnpm@8.11.0 --activate
-RUN pnpm config set network-timeout 600000 -g
-RUN pnpm config set registry https://registry.npmjs.org -g
-RUN pnpm config set fetch-retries 20 -g
-RUN pnpm config set fetch-timeout 600000 -g
-# Standalone install (no workspace lockfile). package.json pnpm.overrides
-# pins cytoscape to 3.27.0 so mermaid mindmap can import cytoscape/dist/cytoscape.umd.js.
-RUN pnpm i
-# RUN sed -i 's/\/assets/\/admin\/assets/g' dist/admin/index.html
-RUN pnpm build
-
 FROM node:18 as SERVER_BUILDER
 ENV NODE_OPTIONS=--max_old_space_size=4096
 WORKDIR /app
@@ -100,7 +81,7 @@ ENV EMAIL "vanblog@mereith.com"
 ENV VAN_BLOG_WALINE_DB "waline"
 # 复制静态文件
 WORKDIR /app/admin
-COPY --from=ADMIN_BUILDER /app/dist/ ./
+COPY ./packages/admin/dist/ ./
 COPY caddyTemplate.json /app/caddyTemplate.json
 # 复制入口文件
 WORKDIR /app
