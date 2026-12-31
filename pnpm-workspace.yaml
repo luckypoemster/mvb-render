@@ -1,0 +1,32 @@
+packages:
+  - 'docs'
+  - 'packages/*'
+allowBuilds:
+  '@nestjs/core': true
+  '@parcel/watcher': true
+  '@scarf/scarf': true
+  '@swc/core': true
+  '@tree-sitter-grammars/tree-sitter-yaml': true
+  core-js: true
+  core-js-pure: true
+  ejs: true
+  es5-ext: true
+  esbuild: true
+  puppeteer-core: true
+  sharp: true
+  sqlite3: true
+  tree-sitter: true
+  tree-sitter-json: true
+  unrs-resolver: true
+  vue-demi: true
+overrides:
+  cytoscape: 3.27.0
+  bytemd: 1.21.0
+  '@bytemd/plugin-breaks': 1.21.0
+  '@bytemd/plugin-frontmatter': 1.21.0
+  '@bytemd/plugin-gfm': 1.21.0
+  '@bytemd/plugin-highlight-ssr': 1.21.0
+  '@bytemd/plugin-math-ssr': 1.21.0
+  '@bytemd/plugin-medium-zoom': 1.21.0
+  '@bytemd/plugin-mermaid': 1.21.0
+  '@bytemd/react': 1.21.0
