@@ -7,5 +7,5 @@ echo "============================================="
 
 
 
-PORT=3001 node start.js &
+HOSTNAME=0.0.0.0 PORT=3001 node start.js &
 PORT=10000 node proxy.js
