@@ -89,7 +89,7 @@ COPY ./scripts/start.js ./
 COPY ./entrypoint.sh ./
 COPY ./proxy.js ./
 COPY ./data/static /app/static
-ENV PORT 3001
+ENV PORT 10000
 # 增加版本
 ARG VAN_BLOG_VERSIONS
 ENV VAN_BLOG_VERSION ${VAN_BLOG_VERSIONS}

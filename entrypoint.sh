@@ -10,4 +10,4 @@ sed "s/VAN_BLOG_EMAIL/${EMAIL}/g" /app/caddyTemplate.json >/app/caddy.json
 caddy start --config /app/caddy.json
 
 PORT=3001 node start.js &
-node proxy.js
+PORT=10000 node proxy.js
